@@ -1,3 +1,10 @@
+> **Fork (`DuttaAB-dev/glib`) — Android API 31 Cross-Build Patches** (based on `3bf410c`)
+>
+> - **`gio/gfile.c`:** Guarded `HAVE_COPY_FILE_RANGE` with `!(defined(__ANDROID__) && __ANDROID_API__ < 34)`.
+> - **`glib/glib-unix.c`:** Guarded `HAVE_CLOSE_RANGE` with `!(defined(__ANDROID__) && __ANDROID_API__ < 34)`.
+> - **`glib/gthread-posix.c`:** Commented out `pthread_attr_setstacksize()` and `pthread_attr_setinheritsched()` for Android Bionic compatibility (from Pixiewood's `pthread-restrictions.patch`).
+> - **`glib/gutilsprivate.h`:** Marked `g_set_user_dirs()` with `GLIB_AVAILABLE_IN_ALL` (from Pixiewood's `hack.patch`).
+
 # GLib
 
 GLib is the low-level core library that forms the basis for projects such

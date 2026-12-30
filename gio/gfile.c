@@ -3047,7 +3047,7 @@ copy_stream_with_progress (GInputStream           *in,
   return res;
 }
 
-#ifdef HAVE_COPY_FILE_RANGE
+#if defined(HAVE_COPY_FILE_RANGE) && !(defined(__ANDROID__) && __ANDROID_API__ < 34)
 /* The most that copy_file_range_with_progress() copies in one call, so that
  * it reports progress and checks for cancellation regularly. */
 #define COPY_FILE_RANGE_CHUNK_SIZE ((size_t) 8 * 1024 * 1024)
@@ -3578,7 +3578,7 @@ file_copy_fallback (GFile                  *source,
     }
 #endif
 
-#ifdef HAVE_COPY_FILE_RANGE
+#if defined(HAVE_COPY_FILE_RANGE) && !(defined(__ANDROID__) && __ANDROID_API__ < 34)
   if (G_IS_FILE_DESCRIPTOR_BASED (in) && G_IS_FILE_DESCRIPTOR_BASED (out))
     {
       GError *copy_file_range_error = NULL;
